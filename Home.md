@@ -72,3 +72,23 @@ Now, add the VRMocap_SpectatorCamera_BP to the level in a location that gives yo
 On your first project set up, power up your Vive Trackers one at a time and connect to them using Live Link as an XR source.  This will allow you to note what Vive Tracker has what serial number, which we will be using on the VRMocap_PlayerPawn_BP.  Make a document of these and physically label your devices or the straps they are attached to.  
 
 ![](https://i.imgur.com/8SZv4Yn.png)
+
+NOTE: Sometimes Live Link will not add a device if it is partially occluded or not valid at the time you add an XR source.  When adding sources, it is best to ‘Add’ when the person wearing the trackers is in the center of the playspace (or at the very least, not partially occluded by a desk).
+
+![](https://i.imgur.com/BX3Y7FQ.png)
+
+VRMocap uses control rig to attach goals to the VR tracked objects (vive trackers, controllers and/or HMD).  When calibrating, the system handles the offset that the tracker has to the desired goal automatically, but still it is advised to get the tracker as close as possible to where the relevant bone is on the real world actor.  Trackers can be placed on the front or back of the torso depending on what motion is needed.  The goals available are:
+
+Left Foot
+Right Foot
+Pelvis
+Chest (Spine 03)
+Head
+Left Elbow
+Right Elbow
+Left Hand
+Right Hand
+
+The Chest, Feet and Elbow trackers are optional, although the chest is recommended.  If you do not have Feet Trackers, the system will default to Upper Body Only Mode.  The function UpdateTrackersFromLiveLink in the VRMocap_PlayerPawn_BP will detect which trackers are active (or even if the HMD is being used), which will set bools for NoChestTracker, NoElbowTrackers and No Feet Trackers,
+
+![](https://i.imgur.com/lit44g2.png)
