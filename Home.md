@@ -79,23 +79,15 @@ NOTE: Sometimes Live Link will not add a device if it is partially occluded or n
 
 VRMocap uses control rig to attach goals to the VR tracked objects (vive trackers, controllers and/or HMD).  When calibrating, the system handles the offset that the tracker has to the desired goal automatically, but still it is advised to get the tracker as close as possible to where the relevant bone is on the real world actor.  Trackers can be placed on the front or back of the torso depending on what motion is needed.  The goals available are:
 
-Left Foot
-
-Right Foot
-
-Pelvis
-
-Chest (Spine 03)
-
-Head
-
-Left Elbow
-
-Right Elbow
-
-Left Hand
-
-Right Hand
+* Left Foot
+* Right Foot
+* Pelvis
+* Chest (Spine 03)
+* Head
+* Left Elbow
+* Right Elbow
+* Left Hand
+* Right Hand
 
 The Chest, Feet and Elbow trackers are optional, although the chest is recommended.  If you do not have Feet Trackers, the system will default to Upper Body Only Mode.  The function UpdateTrackersFromLiveLink in the VRMocap_PlayerPawn_BP will detect which trackers are active (or even if the HMD is being used), which will set bools for NoChestTracker, NoElbowTrackers and No Feet Trackers.
 
@@ -125,4 +117,55 @@ NOTE:  The PlayerHeight variable in the player pawn is saved when the actor comp
 
 The performer will now line up their trackers as closely as possible with the virtual actor’s body.  It is helpful to try to clip the trackers with the body, and then reverse slightly so that they rest on the surface similar to how they are placed on the real world actor.  This mode contains an onscreen UI that will turn more green the closer the Vive Trackers are to the bones they are meant to control.  If the performer is not facing the computer monitor when calibrating, you can change the rotation offset of the VR volume in the OnRep_VRMocapPlayer_Enum function.
 
+![](https://i.imgur.com/PJ7oxDV.png)
 
+NOTE:  If you have two operators, one person can press F8 to exit the spectator camera and enter a flycam pawn to get a closer look at the alignment of various parts.  The left joystick click on the index controller will also toggle a 'calibration camera sequence' that can help you line up with the character.
+
+For a solo operator to calibrate, they must hold both ‘B’ Buttons down on the index controllers.  This saves the calibration for the player int and the character.  If tracker placement hasn’t changed, the actor can load this calibration and begin motion capture instantly on startup.
+
+You are all ready to start making motion!
+
+The Scene Locator
+
+
+There are two different ways to capture motion using VRMocap.  When there is no active VRMocap_SceneLocator_BP in the level, the mocap actor will default to a mode that updates their Actor root based on their hip position.  While not one-to-one, this roughly mimics ‘in-place’ animations, and allows for forced locomotion and blending in and out of animations without the virtual actor popping back to their origin on playback.  The downside to this mode is there is some slight foot sliding.
+
+If a VRMocap_SceneLocator_BP is active in the scene, the current mocap actor will update their root to match the transform of the locator.  This mode is root-motion, and is useful for keeping multiple actors spatially in sync.  Using this workflow, it would be easy to parent the actors to the locator and zero out their transforms if their position is ever lost, and animation can be done on the VRMocap_SceneLocator_BP to move the entire scene to a new location.
+
+### In Game Controls
+
+Controls are a work in progress, but functional for most uses.
+
+Holding the ‘A’ Button on the Index Controller will pull up a Half Life Alyx inspired radial menu centered to the hand that called up the menu.  Moving your hand up, left, right or down and then releasing the ‘A’ Button will select different options depending on what hand is being used.
+
+![](https://i.imgur.com/P1jv3OS.png)
+
+Important functions for changing the mode are on the left hand, and camera switching is on the right hand.  If a camera mode is set to toggle between a socketed mode that follows a specific bone in the mocap actor and a static mode that warps to the bone location but then stays in that transform.
+
+Using the joystick on the right hand when in Actor Mode will add additional emotion to Metahuman and CC3 character’s blendshapes.
+
+UP:  Surprised
+LEFT:  Happy 
+RIGHT: Sad
+DOWN: Angry
+
+Feel free to add your own controls, and customize the system to your liking.  If you wish to contribute additional functionality to the project, I welcome all submissions!
+
+### The Sound Generator
+
+Add this to your character, dog.
+
+### CameraControl
+
+Put a tracker on your camera with the LED light at the top and the vive logo facing away from you, and turn on the ‘tracker controlled’ bool.  Use an Xbox Controller to move your camera around the scene.
+
+### Roadmap and Closing Words
+![](https://i.imgur.com/OdwBANp.png)
+
+Thank you so much for your interest in this project!  Around 6 years ago I started learning to code with the intention of making filmmaking tools to use in Virtual Reality, and I’m finally proud to have accomplished this goal.  I think there are many things that can be added and improved to this framework, and I hope that I can add more functionality as my skills grow, but being a new developer I know that many things are currently beyond my current abilities.  That is why I am making this project open source so that others can use this tool and add to it so that it can become more useful to all of us!  If you make a cool feature, or decouple any systems to use a greater variety of hardware I would be honored if you submitted changes to this project.
+
+Another reason I have made this project free is I have been inspired by the generosity of Epic Games.  Using the Unreal Engine and all the incredible tools Epic has made more affordable has made a huge impact on my art and my life.  Metahumans are also such an incredible gift, and with them currently being free it just feels right to make this free as well!
+
+If you found this project useful and wish to help fund my Vive Tracker/VR Accessory buying addiction, you can support me on Kofi here: https://ko-fi.com/megasteakman
+
+Also, if you have any relevant motion capture hardware you want me to support and can spare sending me a copy I can try to incorporate it into the framework.  Just send me a message!
