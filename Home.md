@@ -63,4 +63,12 @@ NOTE: If you are importing a CC3 character, make sure you use the preexisting iC
 
 Next, add the MocapActor_Component to the blueprint, and chose from the dropdown which skeleton rig the character is using, if it is the Mocap Target (what character you currently want to drive with your steamvr tracked devices) and which player is meant to control the model (NOTE: Local Multiplayer is not currently functioning).
 
+![](https://i.imgur.com/lWRq8Zk.png)
 
+Now, add the VRMocap_SpectatorCamera_BP to the level in a location that gives you a full view of the actor in an unobstructed view.  This camera will be your viewport for calibration and operation of your character.
+
+![](https://i.imgur.com/tEvTdcU.png)
+
+On your first project set up, power up your Vive Trackers one at a time and connect to them using Live Link as an XR source.  This will allow you to note what Vive Tracker has what serial number, which we will be using on the VRMocap_PlayerPawn_BP.  Make a document of these and physically label your devices or the straps they are attached to.  
+
+![](https://i.imgur.com/8SZv4Yn.png)
