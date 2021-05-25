@@ -80,15 +80,49 @@ NOTE: Sometimes Live Link will not add a device if it is partially occluded or n
 VRMocap uses control rig to attach goals to the VR tracked objects (vive trackers, controllers and/or HMD).  When calibrating, the system handles the offset that the tracker has to the desired goal automatically, but still it is advised to get the tracker as close as possible to where the relevant bone is on the real world actor.  Trackers can be placed on the front or back of the torso depending on what motion is needed.  The goals available are:
 
 Left Foot
+
 Right Foot
+
 Pelvis
+
 Chest (Spine 03)
+
 Head
+
 Left Elbow
+
 Right Elbow
+
 Left Hand
+
 Right Hand
 
-The Chest, Feet and Elbow trackers are optional, although the chest is recommended.  If you do not have Feet Trackers, the system will default to Upper Body Only Mode.  The function UpdateTrackersFromLiveLink in the VRMocap_PlayerPawn_BP will detect which trackers are active (or even if the HMD is being used), which will set bools for NoChestTracker, NoElbowTrackers and No Feet Trackers,
+The Chest, Feet and Elbow trackers are optional, although the chest is recommended.  If you do not have Feet Trackers, the system will default to Upper Body Only Mode.  The function UpdateTrackersFromLiveLink in the VRMocap_PlayerPawn_BP will detect which trackers are active (or even if the HMD is being used), which will set bools for NoChestTracker, NoElbowTrackers and No Feet Trackers.
 
 ![](https://i.imgur.com/lit44g2.png)
+
+Opening the VRMocap_PlayerPawn_BP will allow you to set persistent default values for what tracker will control which body part.  As long as you attach the same tracker to the same part of the performer’s body, you will not need to set these values again, and can power on and connect all Vive Trackers at once using Live Link in the future.
+
+If you are using an iPhone to capture facial performance, update the Default Value in LiveLink_iPhone.  Below you can see a Glide Gear POV 100 DSLR Helmet Cam Rig with a magic arm and phone mount.
+
+![](https://i.imgur.com/uBwD03O.png)
+
+Now we are ready to calibrate and embody the character!  Run the game in editor.  If you wish to use the program with a VR HMD, launch the game with that option.
+
+The VRMocap_PlayerPawn_BP is designed to enter Calibration Mode on Begin Play, although this can be changed by setting the VRMocap Player Enum during the Event Begin Play.
+
+One of the most important functions in the Player Pawn is OnRep_VRMocapPlayer_Enum, which is called whenever the player pawn state changes modes.
+
+![](https://i.imgur.com/2zcqJ5l.png)
+
+Here you can see the flow that happens when changing states.  Different states also allow for new functionality for each button, so you can add features that are only accessible from different modes.
+
+On entering Calibration Mode, the VRMocap_PlayerPawn_BP will teleport so that the user’s VR volume will center on the Actor in the level with an MocapActor_Component that has ‘Is Mocap Target’ Enabled.  The Player Pawn’s size will also be scaled to match the Mocap Actor’s height based on the PlayerHeight Float in VRMocap_PlayerPawn_BP.  
+
+NOTE:  The PlayerHeight variable in the player pawn is saved when the actor completes calibration.  If the real actor is too large in relation to the virtual character, they can calibrate while on their tip-toes to force a larger PlayerHeight value, which will shrink them if they enter calibration again.
+
+![](https://i.imgur.com/g5lRj2O.png)
+
+The performer will now line up their trackers as closely as possible with the virtual actor’s body.  It is helpful to try to clip the trackers with the body, and then reverse slightly so that they rest on the surface similar to how they are placed on the real world actor.  This mode contains an onscreen UI that will turn more green the closer the Vive Trackers are to the bones they are meant to control.  If the performer is not facing the computer monitor when calibrating, you can change the rotation offset of the VR volume in the OnRep_VRMocapPlayer_Enum function.
+
+
