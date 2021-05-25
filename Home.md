@@ -1,6 +1,6 @@
 # VRMocap
 
-![](https://imgur.com/UtWMMcS)
+![](https://i.imgur.com/UtWMMcS.png)
 
 ### Introduction
 
@@ -35,16 +35,32 @@ This project was built using Unreal Engine 4.26.2.  It is untested for any other
 
 Import the VRMocap folder into your UE4 Project.  In the root of that folder, you will see two important actors blueprints for making your scenes:
 
-![](https://imgur.com/dqacrCo)
+![](https://i.imgur.com/dqacrCo.png)
 
 VRMocap_PlayerPawn
+
 VRSpectatorCam
 
 Optionally, you can right click on VRMocap_EditorWidget and select ‘Run Editor Utility
  Widget’ to bring up a custom menu that shows debug information, extra commands and a helpful interface that allows a person stationed at the computer to control the scene.
 
-![](https://imgur.com/Jlw5mKL)
+![](https://i.imgur.com/Jlw5mKL.png)
 
 You can either change your game mode to Mocap_GameBase_BP to spawn in as the VRMocap_PlayerPawn_BP, or drag the VRMocap_PlayerPawn_BP into a scene and set it to auto possess Player 0.  
 
-![](https://imgur.com/LxTI3tA)
+![](https://i.imgur.com/LxTI3tA.png)
+
+Having this Player Pawn in your scene will allow you to easily change which Live Link XR tracked device will control the various goals of the character, as well as other public bools like ‘Debug Strings Hud On.’
+
+Now you will need an actor.  Currently, the system is designed to work with Metahumans, Character Creator 3+ and the UE4 Mannequin.  To make a mocap ready actor, create a blueprint containing the skeletal mesh you wish to use, ensuring that it is facing forward in X.  You may need to make the skeletal mesh a child of another root object to obtain this orientation.
+
+![](https://i.imgur.com/SWB0526.png)
+
+Now, add the animation blueprint that is appropriate to the character you are making (CC3, Metahuman or UE4 Mannequin).  You can find premade Anim BPs under the VRMocap/AnimBP’s folder.
+
+NOTE: If you are importing a CC3 character, make sure you use the preexisting iCloneCC3DefaultMale_Skeleton1, in VRMocap/Assets.
+
+
+Next, add the MocapActor_Component to the blueprint, and chose from the dropdown which skeleton rig the character is using, if it is the Mocap Target (what character you currently want to drive with your steamvr tracked devices) and which player is meant to control the model (NOTE: Local Multiplayer is not currently functioning).
+
+
