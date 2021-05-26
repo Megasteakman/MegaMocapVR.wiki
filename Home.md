@@ -125,7 +125,9 @@ For a solo operator to calibrate, they must hold both ‘B’ Buttons down on th
 
 You are all ready to start making motion!
 
-The Scene Locator
+NOTE:  Currently, take recorder gives undesirable results when recording metahuman bodies.  For now, I would recommend putting metahuman heads on other rig's bodies.
+
+### The Scene Locator
 
 
 There are two different ways to capture motion using VRMocap.  When there is no active VRMocap_SceneLocator_BP in the level, the mocap actor will default to a mode that updates their Actor root based on their hip position.  While not one-to-one, this roughly mimics ‘in-place’ animations, and allows for forced locomotion and blending in and out of animations without the virtual actor popping back to their origin on playback.  The downside to this mode is there is some slight foot sliding.
