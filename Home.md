@@ -58,7 +58,7 @@ Now you will need an actor.  Currently, the system is designed to work with Meta
 
 ![](https://i.imgur.com/SWB0526.png)
 
-Now, add the animation blueprint that is appropriate to the character you are making (CC3, Metahuman or UE4 Mannequin).  You can find premade Anim BPs under the VRMocap/AnimBP’s folder.
+Now, add the animation blueprint that is appropriate to the character you are making (CC3, Metahuman or UE4 Mannequin).  You can find premade Anim BPs under the VRMocap/AnimBP’s folder.  Make sure the skeletal mesh in your blue print is set to 'Use Animation Blueprint) under Animation Mode.
 
 NOTE: If you are importing a CC3 character, make sure you use the preexisting iCloneCC3DefaultMale_Skeleton1, in VRMocap/Assets.
 
