@@ -32,6 +32,7 @@ This project was built using Unreal Engine 4.26.2.  It is untested for any other
 * Live Link XR
 * AR Kit
 * Control Rig
+* Full Body IK
 * Blueprint Utilities
 * SteamVR
 
