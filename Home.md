@@ -92,7 +92,9 @@ VRMocap uses control rig to attach goals to the VR tracked objects (vive tracker
 * Left Hand
 * Right Hand
 
-The Chest, Feet and Elbow trackers are optional, although the chest is recommended.  If you do not have Feet Trackers, the system will default to Upper Body Only Mode.  The function UpdateTrackersFromLiveLink in the VRMocap_PlayerPawn_BP will detect which trackers are active (or even if the HMD is being used), which will set bools for NoChestTracker, NoElbowTrackers and No Feet Trackers.
+The Chest, Feet and Elbow trackers are optional, although the chest is recommended.  If you do not have Feet Trackers, the system will default to Upper Body Only Mode.  The function UpdateTrackersFromLiveLink in the VRMocap_PlayerPawn_BP will detect which trackers are active (or even if the HMD is being used), which will set bools for NoChestTracker, NoElbowTrackers and NoFeetTrackers.
+
+NOTE:  Unfortunately, as of writing, Live Link has changed so invalid frames no longer will set these variables.  For now, delete any live link device names until the field reads 'None."  This will now trigger the NoChestTracker, NoElbowTrackers and NoFeetTrackers variables.
 
 ![](https://i.imgur.com/lit44g2.png)
 
