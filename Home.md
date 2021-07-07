@@ -166,6 +166,18 @@ Add this to your character, dog.
 
 Put a tracker on your camera with the LED light at the top and the vive logo facing away from you, and turn on the ‘tracker controlled’ bool.  Use an Xbox Controller to move your camera around the scene.
 
+### Fixing Metahuman Recordings
+
+If you find that the head or hands are offset during playback of your Metahuman recordings, you will have to change the 'Retarget Source' under the animation asset.
+
+Navigate to the Animation folder under your recording's subscenes.
+
+![](https://i.imgur.com/sbIjKSK.png)
+
+Next, add the skeleton that your metahuman is using.  If you are unsure of what this is, open up your metahuman blueprint, highlight the 'Body' component and find the skeletal mesh under the details panel.  An example name is 'm_med_nrw_body'
+
+![](https://i.imgur.com/lXChlqv.png)
+
 ### Roadmap and Closing Words
 ![](https://i.imgur.com/OdwBANp.png)
 
