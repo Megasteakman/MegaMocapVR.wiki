@@ -7,6 +7,7 @@
 This project is a motion capture and Vtuber solution for Unreal Engine using SteamVR tracked objects to drive humanoid characters.  Currently the project is designed to work with the following hardware using Live Link:
 
 * Vive Trackers (2-7 per body)
+* HTC or Valve Base Stations (required to track the Vive Trackers)
 * Index Controllers (other controllers require additional inputs to be set up)
 * iPhone 10 and up (for facial tracking)
 
