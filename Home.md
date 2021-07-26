@@ -150,6 +150,8 @@ Holding the ‘A’ Button on the Index Controller will pull up a Half Life Alyx
 
 Important functions for changing the mode are on the left hand, and camera switching is on the right hand.  If a camera mode is set to toggle between a socketed mode that follows a specific bone in the mocap actor and a static mode that warps to the bone location but then stays in that transform.
 
+Holding Down the B-Button and Pressing either trigger will disable tracker control for the current actor and move the player to another actor to control.
+
 Using the joystick on the right hand when in Actor Mode will add additional emotion to Metahuman and CC3 character’s blendshapes.
 
 UP:  Surprised
