@@ -18,7 +18,7 @@ The skeletal meshes designed to work with the rig are:
 * UE4 Mannequin
 
 
-This framework heavily relies on SteamVR, Live Link and Control Rig, so the Unreal Engine editor is required for operation.
+This framework heavily relies on SteamVR, Live Link and Control Rig, so the Unreal Engine editor is required for operation.  Currently, the project works with Unreal Engine 4.27, although commits prior to 2021-09-19 should work on 4.26.
 
 ### Brief Overview
 
