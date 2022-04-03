@@ -26,7 +26,7 @@ Most functionality is put into the VRMocap_PlayerPawn_BP.  If a humanoid, skelet
 
 ### First Time Set-Up
 
-This project was built using Unreal Engine 4.26.2.  It is untested for any other version.  To use the program, you will need to install the following plugin-ins:
+This project was built using Unreal Engine 4.26.2, and has branches for 4.27 and 5 preview 1.  The title of each commit will tell you what version is fully compatible with that submission.  To use the program, you will need to install the following plugin-ins:
 
 
 * Live Link
@@ -37,7 +37,7 @@ This project was built using Unreal Engine 4.26.2.  It is untested for any other
 * Blueprint Utilities
 * SteamVR
 
-Import the VRMocap folder into your UE4 Project.  In the root of that folder, you will see two important actors blueprints for making your scenes:
+Import the VRMocap folder into your UE4 Project's 'Content' folder using Windows Explorer.  Dragging the folder into Unreal Engine will not work.  Also, this folder needs to be in the root of the 'Content' folder: moving it may break references and cause the program to fail.  In the root of the VRMocap folder, you will see two important actors blueprints for making your scenes:
 
 ![](https://i.imgur.com/dqacrCo.png)
 
