@@ -181,6 +181,12 @@ Next, add the skeleton that your metahuman is using.  If you are unsure of what 
 
 ![](https://i.imgur.com/lXChlqv.png)
 
+### Fixing Strange Character Deformation (Metahumans, etc).
+If your metahuman skeleton deforms when entering the character (or if any character visibly deforms when entering the character), then it could be a problem with the control rig's preview mesh.  The control rigs in VR Mocap often use the FBIK node, which is set to base its deformation based on the initial pose, and it appears the system gets it's initial pose from the preview mesh and not the skeleton using the blueprint.  
+
+To fix this, open up the relevant control rig for your character under VRMocap/ControlRigs and select the Preview Scene Settings tab.  Under preview mesh, clear out the default and add in the skeleton that your model is using.  This typically is mostly and issue for Metahumans, as there is a great variety of skeleton sizes that the characters can come in as.
+![](https://i.imgur.com/6vBOuq4.png)
+
 ### Roadmap and Closing Words
 ![](https://i.imgur.com/OdwBANp.png)
 
