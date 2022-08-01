@@ -1,4 +1,4 @@
-# VRMocap
+# MegaMocapVR
 
 ![](https://i.imgur.com/UtWMMcS.png)
 
@@ -7,26 +7,41 @@
 This project is a motion capture and Vtuber solution for Unreal Engine using SteamVR tracked objects to drive humanoid characters.  Currently the project is designed to work with the following hardware using Live Link:
 
 * Vive Trackers (2-7 per body)
+* SteamVR HMDs for immersive, in VR capture
 * HTC or Valve Base Stations (required to track the Vive Trackers)
 * Index Controllers (other controllers require additional inputs to be set up)
 * iPhone 10 and up (for facial tracking)
 
+The system scales from simple iPhone only VTuber set ups to 3-9 steamvr tracked devices for full body set ups.  I find the sweet spot is 5 trackers and 2 controllers combined with an iphone for facial tracking.
+
 The skeletal meshes designed to work with the rig are:
 	
 * Metahumans
-* Character Creator 3+
 * UE4 Mannequin
+* UE5 Mannequin
+* Character Creator 3+
 
+With UE5's IK Retargeting, it is easy to transfer motion data between skeletons even at runtime!  This opens up the system to any skeleton you can imagine, and if that's not enough, all of the system is exposed through blueprints so you can add your own custom skeleton set ups!
 
-This framework heavily relies on SteamVR, Live Link and Control Rig, so the Unreal Engine editor is required for operation.  Currently, the project works with Unreal Engine 4.27, although commits prior to 2021-09-19 should work on 4.26.
+This framework heavily relies on SteamVR, Live Link and Control Rig, so the Unreal Engine editor is required for operation.  Currently, the project works with Unreal Engine 5.0.3 and 4.27, although commits prior to 2021-09-19 should work on 4.26.
 
 ### Brief Overview
 
-Most functionality is put into the VRMocap_PlayerPawn_BP.  If a humanoid, skeletal mesh is in the level with a MocapActor_Component set to ‘Is Active Mocap Target,’ that character will add itself to the Player Pawn.  Running the game mode, you can calibrate your tracker positions to the character’s skeleton by lining up your body with the in-game character.  The MocapActor_Component contains a VRMocapActorRigProfile_Enum, which will inform the VRMocap_PlayerPawn_BP of the bone names to use in calibration, which can be altered to fit your humanoid character.  After finishing Calibration Mode, the location and rotation of LiveLinked SteamVR trackers will be cast from the VRMocap_PlayerPawn_BP to the actor’s animation blueprint and control rig.
+MegaMocapVR requires 3 items in your scene to run:
+
+* MMVR_PlayerPawn_BP
+* MMVR_SpectatorCamera_BP
+* A Blueprint with your Actor
+
+When running the game in editor (note: play mode CANNOT be simulate), the MMVR_MocapActor_Component in your Actor Blueprint will determine what skeletal mesh you want to motion capture, and will send that information to the MMVR_PlayerPawn_BP if the ‘Is Active Mocap Target’ bool on the component is set to true.  The MMVR_MocapActor_Component determines the mesh, as well as important bone names for calibration from a selectable MMVR_ActorRigProfile_Enum.
+
+If the user is possessing the MMVR_PlayerPawn_BP (either through auto possessing player 0 or using the included MMVR_GameBase_BP game mode), then the player pawn will enter Calibration Mode and teleport your VR playspace to the centre of the Actor Blueprint.  If SteamVR devices are connected using Live Link XR, and those device names are populated in the player pawn, then the user will see their body movements drive visual representations of the trackers in the virtual world.
+
+The user will then calibrate their tracker positions to the character’s skeleton by lining up their body with the in-game character. Holding down both B Buttons on the index controller (consult your Input Settings in Unreal Engine's Project Settings for alternative keys) will offset the steamvr devices to match the location of the bone goals they are set to control.  While in Actor Mode, the location and rotation of Live Link XR SteamVR trackers will be send to the actor’s animation blueprint via the MMVR_Interface, and be used in a control rig to drive the animation of your character.
 
 ### First Time Set-Up
 
-This project was built using Unreal Engine 4.26.2, and has branches for 4.27 and 5 preview 1.  The title of each commit will tell you what version is fully compatible with that submission.  To use the program, you will need to install the following plugin-ins:
+This project was built using Unreal Engine 4.26.2, and has branches for 4.27 and 5.03.  The title of each commit will tell you what version is fully compatible with that submission.  To use the program, you will need to install the following plugin-ins:
 
 
 * Live Link
@@ -37,35 +52,34 @@ This project was built using Unreal Engine 4.26.2, and has branches for 4.27 and
 * Blueprint Utilities
 * SteamVR
 
-Import the VRMocap folder into your UE4 Project's 'Content' folder using Windows Explorer.  Dragging the folder into Unreal Engine will not work.  Also, this folder needs to be in the root of the 'Content' folder: moving it may break references and cause the program to fail.  In the root of the VRMocap folder, you will see two important actors blueprints for making your scenes:
+Import the MegaMocapVR folder into your UE4 Project's 'Content' folder using Windows Explorer.  Dragging the folder into Unreal Engine will not work.  Also, this folder needs to be in the root of the 'Content' folder: moving it may break references and cause the program to fail.  In the root of the MegaMocapVR folder, you will see two important actors blueprints for making your scenes:
 
-![](https://i.imgur.com/dqacrCo.png)
+![](https://i.imgur.com/oHc68LI.png)
 
-VRMocap_PlayerPawn
+* MMVR_PlayerPawn_BP
+* MMVR_SpectatorCamera_BP
 
-VRSpectatorCam
+Optionally, you can right click on MMVR_EditorWidget and select ‘Run Editor Utility Widget’ to bring up a custom menu that shows debug information, extra commands and a helpful interface that allows a person stationed at the computer to control the scene.
 
-Optionally, you can right click on VRMocap_EditorWidget and select ‘Run Editor Utility
- Widget’ to bring up a custom menu that shows debug information, extra commands and a helpful interface that allows a person stationed at the computer to control the scene.
+![](https://i.imgur.com/Z2iwkkI.png)
 
-![](https://i.imgur.com/Jlw5mKL.png)
-
-You can either change your game mode to Mocap_GameBase_BP to spawn in as the VRMocap_PlayerPawn_BP, or drag the VRMocap_PlayerPawn_BP into a scene and set it to auto possess Player 0.  
+You can either change your game mode to MMVR_GameBase_BP to spawn in as the MMVR_PlayerPawn_BP, or drag the MMVR_BP into a scene and set it to auto possess Player 0.  You must be spawned into the player pawn for the system to work
 
 ![](https://i.imgur.com/LxTI3tA.png)
 
 Having this Player Pawn in your scene will allow you to easily change which Live Link XR tracked device will control the various goals of the character, as well as other public bools like ‘Debug Strings Hud On.’
 
-Now you will need an actor.  Currently, the system is designed to work with Metahumans, Character Creator 3+ and the UE4 Mannequin.  To make a mocap ready actor, create a blueprint containing the skeletal mesh you wish to use, ensuring that it is facing forward in X.  You may need to make the skeletal mesh a child of another root object to obtain this orientation.
+Now you will need an actor.  Currently, the system is designed to work with Metahumans, UE5 Mannequins, UE4 Mannequin and Character Creator 3+ models, although can drive other skeletons with IK Retargeting.  To make a mocap ready actor, create a blueprint containing the skeletal mesh you wish to use, ensuring that it is facing forward in X.  You may need to make the skeletal mesh a child of another root object to obtain this orientation.
 
 ![](https://i.imgur.com/SWB0526.png)
 
-Now, add the animation blueprint that is appropriate to the character you are making (CC3, Metahuman or UE4 Mannequin).  You can find premade Anim BPs under the VRMocap/AnimBP’s folder.  Make sure the skeletal mesh in your blue print is set to 'Use Animation Blueprint) under Animation Mode.
+Now, add the animation blueprint that is appropriate to the character you are making (CC3, Metahuman, UE5 or UE4 Mannequin).  You can find premade Anim BPs under the MEgaMocapVR/AnimBP’s folder.  Make sure the skeletal mesh in your blueprint is set to 'Use Animation Blueprint' under Animation Mode.
 
-NOTE: If you are importing a CC3 character, make sure you use the preexisting iCloneCC3DefaultMale_Skeleton1, in VRMocap/Assets.
+NOTE: If you are importing a UE4, UE5 or CC3 skeleton, it's best to import using an existing skeleton in the MegaMocapVR folder.  If you create a new skeleton on import, the animation bps included with this system might not be able to understand they are the same skeleton, and after calibrating you will not see any movement.  If you are unable to import the model using one of the pre-existing skeletons, you can also right-click and retarget an animation blueprint to work with your character.
 
+![](https://i.imgur.com/mBdIFVY.png)
 
-Next, add the MocapActor_Component to the blueprint, and chose from the dropdown which skeleton rig the character is using, if it is the Mocap Target (what character you currently want to drive with your steamvr tracked devices) and which player is meant to control the model (NOTE: Local Multiplayer is not currently functioning).
+Next, add the MMR_MocapActor_Component to the blueprint, and choose from the dropdown which skeleton rig the character is using, if it is the Mocap Target and which player is meant to control the model (NOTE: you can actually have up to 4 MMVR_PlayerPawn_BPs in the system for local multiplayer, with each driving a different character).
 
 ![](https://i.imgur.com/lWRq8Zk.png)
 
@@ -86,59 +100,48 @@ VRMocap uses control rig to attach goals to the VR tracked objects (vive tracker
 * Left Foot
 * Right Foot
 * Pelvis
-* Chest (Spine 03)
+* Chest (Spine 03, Spine_05)
 * Head
 * Left Elbow
 * Right Elbow
 * Left Hand
 * Right Hand
 
-The Chest, Feet and Elbow trackers are optional, although the chest is recommended.  If you do not have Feet Trackers, the system will default to Upper Body Only Mode.  The function UpdateTrackersFromLiveLink in the VRMocap_PlayerPawn_BP will detect which trackers are active (or even if the HMD is being used), which will set bools for NoChestTracker, NoElbowTrackers and NoFeetTrackers.
-
-NOTE:  Unfortunately, as of writing, Live Link has changed so invalid frames no longer will set these variables.  For now, delete any live link device names until the field reads 'None."  This will now trigger the NoChestTracker, NoElbowTrackers and NoFeetTrackers variables.
+The Chest, Pelvis, Feet and Elbow trackers are optional, although the chest and pelvis are recommended.  If you do not have Feet Trackers, the system will default to Upper Body Only Mode, although you can get foot motion if you are using the MMVR_MovementActor_BP.  If you don't have a tracker for a body part, delete the Live Link Device name out of the Live Link Tracker Set Struct in the MMVR_PlayerPawn_BP.  This will set bools for NoPelvisTrackerm NoChestTracker, NoElbowTrackers and NoFeetTrackers depending on which fields you delete.
 
 ![](https://i.imgur.com/lit44g2.png)
 
-Opening the VRMocap_PlayerPawn_BP will allow you to set persistent default values for what tracker will control which body part.  As long as you attach the same tracker to the same part of the performer’s body, you will not need to set these values again, and can power on and connect all Vive Trackers at once using Live Link in the future.
+Opening the MMVR_PlayerPawn_BP will allow you to set persistent default values for what tracker will control which body part.  As long as you attach the same tracker to the same part of the performer’s body, you will not need to set these values again, and can power on and connect all Vive Trackers at once using Live Link in the future.
 
 If you are using an iPhone to capture facial performance, update the Default Value in LiveLink_iPhone.  Below you can see a Glide Gear POV 100 DSLR Helmet Cam Rig with a magic arm and phone mount.
 
 ![](https://i.imgur.com/uBwD03O.png)
 
-Now we are ready to calibrate and embody the character!  Run the game in editor.  If you wish to use the program with a VR HMD, launch the game with that option.
+Now we are ready to calibrate and embody the character!  Run the game in editor.  If you wish to use the program with a VR HMD, turn on the bool 'VRMode HMDCapture' on the MMVR_PlayerPawn_BP and launch the game using Unreal Engine's VR playmode.
 
-The VRMocap_PlayerPawn_BP is designed to enter Calibration Mode on Begin Play, although this can be changed by setting the VRMocap Player Enum during the Event Begin Play.
+The MMVR_PlayerPawn_BP is designed to enter Calibration Mode on Begin Play, although this can be changed by setting the MMVR Player Enum during the Event Begin Play.
 
-One of the most important functions in the Player Pawn is OnRep_VRMocapPlayer_Enum, which is called whenever the player pawn state changes modes.
+On entering Calibration Mode, the MMVR_PlayerPawn_BP will teleport so that the user’s VR volume will center on the Actor in the level with an MMVR_MocapActor_Component that has ‘Is Mocap Target’ Enabled.  The Player Pawn’s size will also be scaled to match the Mocap Actor’s height based on the PlayerHeight Float in MMVR_PlayerPawn_BP.  
 
-![](https://i.imgur.com/2zcqJ5l.png)
-
-Here you can see the flow that happens when changing states.  Different states also allow for new functionality for each button, so you can add features that are only accessible from different modes.
-
-On entering Calibration Mode, the VRMocap_PlayerPawn_BP will teleport so that the user’s VR volume will center on the Actor in the level with an MocapActor_Component that has ‘Is Mocap Target’ Enabled.  The Player Pawn’s size will also be scaled to match the Mocap Actor’s height based on the PlayerHeight Float in VRMocap_PlayerPawn_BP.  
-
-NOTE:  The PlayerHeight variable in the player pawn is saved when the actor completes calibration.  If the real actor is too large in relation to the virtual character, they can calibrate while on their tip-toes to force a larger PlayerHeight value, which will shrink them if they enter calibration again.
+NOTE:  The PlayerHeight variable in the player pawn is saved when the actor completes calibration.  You can use the VR controller triggers or the MMVR_EditorWidget to scale the user up and down to match the virtual actor.  It's advised to scale the user rather than the actor as scaling actors can cause calibration issues with control rig.
 
 ![](https://i.imgur.com/g5lRj2O.png)
 
-The performer will now line up their trackers as closely as possible with the virtual actor’s body.  It is helpful to try to clip the trackers with the body, and then reverse slightly so that they rest on the surface similar to how they are placed on the real world actor.  This mode contains an onscreen UI that will turn more green the closer the Vive Trackers are to the bones they are meant to control.  If the performer is not facing the computer monitor when calibrating, you can change the rotation offset of the VR volume in the OnRep_VRMocapPlayer_Enum function.
+The performer will now line up their trackers as closely as possible with the virtual actor’s body.  It is helpful to try to clip the trackers with the body, and then reverse slightly so that they rest on the surface similar to how they are placed on the real world actor.  If the performer is not facing the computer monitor when calibrating, you can change the rotation offset of the VR playspace using the 'Rotate Actor when Entering Calibration' float on the MMVR_PlayerPawn_BP.
 
-![](https://i.imgur.com/PJ7oxDV.png)
-
-NOTE:  If you have two operators, one person can press F8 to exit the spectator camera and enter a flycam pawn to get a closer look at the alignment of various parts.  The left joystick click on the index controller will also toggle a 'calibration camera sequence' that can help you line up with the character.
+NOTE:  If you have two operators, one person can press F8 to exit the MMVR_SpectatorCamera and enter a flycam pawn to get a closer look at the alignment of various parts.  The left joystick click on the index controller will also toggle a 'calibration camera sequence' that can help you line up with the character.
 
 For a solo operator to calibrate, they must hold both ‘B’ Buttons down on the index controllers.  This saves the calibration for the player int and the character.  If tracker placement hasn’t changed, the actor can load this calibration and begin motion capture instantly on startup.
 
 You are all ready to start making motion!
 
-NOTE:  Currently, take recorder gives undesirable results when recording metahuman bodies.  For now, I would recommend putting metahuman heads on other rig's bodies.
-
 ### The Scene Locator
 
+There are two different ways to capture motion using MegaMocapVR.  When there is no active MMVR_SceneLocator_BP in the level, the mocap actor will default to a mode that updates their Actor root based on their hip position.  While not one-to-one, this roughly mimics ‘in-place’ animations, and allows for forced locomotion and blending in and out of animations without the virtual actor popping back to their origin on playback.  The downside to this mode is there is some slight foot sliding.
 
-There are two different ways to capture motion using VRMocap.  When there is no active VRMocap_SceneLocator_BP in the level, the mocap actor will default to a mode that updates their Actor root based on their hip position.  While not one-to-one, this roughly mimics ‘in-place’ animations, and allows for forced locomotion and blending in and out of animations without the virtual actor popping back to their origin on playback.  The downside to this mode is there is some slight foot sliding.
+If a MMVR_SceneLocator_BP is active in the scene, the current mocap actor will update their root to match the transform of the locator.  This mode is root-motion, and is useful for keeping multiple actors spatially in sync.  Using this workflow, it would be easy to parent the actors to the locator and zero out their transforms if their position is ever lost, and animation can be done on the MMVR_SceneLocator_BP to move the entire scene to a new location.
 
-If a VRMocap_SceneLocator_BP is active in the scene, the current mocap actor will update their root to match the transform of the locator.  This mode is root-motion, and is useful for keeping multiple actors spatially in sync.  Using this workflow, it would be easy to parent the actors to the locator and zero out their transforms if their position is ever lost, and animation can be done on the VRMocap_SceneLocator_BP to move the entire scene to a new location.
+When two MMVR_PlayerPawn_BPs are in a scene for local multiplayer, the system will make the MMVR_SceneLocator_BP the centre of all user's VR playspaces. This should ensure that the actors will move in direct relation to each other, but both character blueprints will need to be placed close to the MMVR_SceneLocator_BP to allow for calibration.
 
 ### In Game Controls
 
@@ -163,7 +166,7 @@ Feel free to add your own controls, and customize the system to your liking.  If
 
 ### The Sound Generator
 
-Add this to your character, dog.
+This thing is pretty cool.  Try it out I guess!
 
 ### CameraControl
 
@@ -182,9 +185,9 @@ Next, add the skeleton that your metahuman is using.  If you are unsure of what 
 ![](https://i.imgur.com/lXChlqv.png)
 
 ### Fixing Strange Character Deformation (Metahumans, etc).
-If your metahuman skeleton deforms when entering the character (or if any character visibly deforms when entering the character), then it could be a problem with the control rig's preview mesh.  The control rigs in VR Mocap often use the FBIK node, which is set to base its deformation based on the initial pose, and it appears the system gets it's initial pose from the preview mesh and not the skeleton using the blueprint.  
+If your metahuman skeleton deforms when entering the character (or if any character visibly deforms when entering the character), then it could be a problem with the control rig's preview mesh.  The control rigs in MegaMocapVR often use the FBIK node, which is set to base its deformation based on the initial pose, and it appears the system gets it's initial pose from the preview mesh and not the skeleton using the blueprint.  
 
-To fix this, open up the relevant control rig for your character under VRMocap/ControlRigs and select the Preview Scene Settings tab.  Under preview mesh, clear out the default and add in the skeleton that your model is using.  This typically is mostly and issue for Metahumans, as there is a great variety of skeleton sizes that the characters can come in as.
+To fix this, open up the relevant control rig for your character under MegaMocap/ControlRigs and select the Preview Scene Settings tab.  Under preview mesh, clear out the default and add in the skeleton that your model is using.  This typically is mostly and issue for Metahumans, as there is a great variety of skeleton sizes that the characters can come in as.
 ![](https://i.imgur.com/6vBOuq4.png)
 
 ### Roadmap and Closing Words
