@@ -75,9 +75,13 @@ Now you will need an actor.  Currently, the system is designed to work with Meta
 
 Now, add the animation blueprint that is appropriate to the character you are making (CC3, Metahuman, UE5 or UE4 Mannequin).  You can find premade Anim BPs under the MEgaMocapVR/AnimBP’s folder.  Make sure the skeletal mesh in your blueprint is set to 'Use Animation Blueprint' under Animation Mode.
 
-NOTE: If you are importing a UE4, UE5 or CC3 skeleton, it's best to import using an existing skeleton in the MegaMocapVR folder.  If you create a new skeleton on import, the animation bps included with this system might not be able to understand they are the same skeleton, and after calibrating you will not see any movement.  If you are unable to import the model using one of the pre-existing skeletons, you can also right-click and retarget an animation blueprint to work with your character.
+NOTE: If you are importing a UE4, UE5 or CC3 skeleton, it's best to import using an existing skeleton in the MegaMocapVR folder.  
 
 ![](https://i.imgur.com/mBdIFVY.png)
+
+If you create a new skeleton on import, the animation bps included with this system might not be able to understand they are the same skeleton type, and after calibrating you will not see any movement (or the character will just start sliding backwards).  If you are unable to import the model using one of the pre-existing skeletons, you can also right-click and retarget an animation blueprint to work with your character, or you can right-click on a mesh to re-assign which skeleton it uses.
+![](https://i.imgur.com/8WIyUuy.png)
+
 
 Next, add the MMR_MocapActor_Component to the blueprint, and choose from the dropdown which skeleton rig the character is using, if it is the Mocap Target and which player is meant to control the model (NOTE: you can actually have up to 4 MMVR_PlayerPawn_BPs in the system for local multiplayer, with each driving a different character).
 
@@ -113,7 +117,7 @@ The Chest, Pelvis, Feet and Elbow trackers are optional, although the chest and 
 
 Opening the MMVR_PlayerPawn_BP will allow you to set persistent default values for what tracker will control which body part.  As long as you attach the same tracker to the same part of the performer’s body, you will not need to set these values again, and can power on and connect all Vive Trackers at once using Live Link in the future.
 
-If you are using an iPhone to capture facial performance, update the Default Value in LiveLink_iPhone.  Below you can see a Glide Gear POV 100 DSLR Helmet Cam Rig with a magic arm and phone mount.
+If you are using an iPhone to capture facial performance, update the Default Value in LiveLink_iPhone variable.  Below you can see a Glide Gear POV 100 DSLR Helmet Cam Rig with a magic arm and phone mount.
 
 ![](https://i.imgur.com/uBwD03O.png)
 
@@ -141,7 +145,7 @@ There are two different ways to capture motion using MegaMocapVR.  When there is
 
 If a MMVR_SceneLocator_BP is active in the scene, the current mocap actor will update their root to match the transform of the locator.  This mode is root-motion, and is useful for keeping multiple actors spatially in sync.  Using this workflow, it would be easy to parent the actors to the locator and zero out their transforms if their position is ever lost, and animation can be done on the MMVR_SceneLocator_BP to move the entire scene to a new location.
 
-When two MMVR_PlayerPawn_BPs are in a scene for local multiplayer, the system will make the MMVR_SceneLocator_BP the centre of all user's VR playspaces. This should ensure that the actors will move in direct relation to each other, but both character blueprints will need to be placed close to the MMVR_SceneLocator_BP to allow for calibration.
+By default, th system will make the MMVR_SceneLocator_BP the centre of all user's VR playspaces (if in local multiplayer with several MMVR_PlayerPawn_Bps, each will teleport to the same spot during calibration). This should ensure that the actors will move in direct relation to each other, but both character blueprints will need to be placed close to the MMVR_SceneLocator_BP to allow for calibration.
 
 ### In Game Controls
 
