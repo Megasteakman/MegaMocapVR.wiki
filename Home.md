@@ -50,7 +50,8 @@ This project was built using Unreal Engine 4.26.2, and has branches for 4.27 and
 * Control Rig
 * Full Body IK
 * Blueprint Utilities
-* SteamVR
+* OSC
+* SteamVR (Only works in versions below 5.1.1)
 
 Import the MegaMocapVR folder into your UE4 Project's 'Content' folder using Windows Explorer.  Dragging the folder into Unreal Engine will not work.  Also, this folder needs to be in the root of the 'Content' folder: moving it may break references and cause the program to fail.  In the root of the MegaMocapVR folder, you will see two important actors blueprints for making your scenes:
 
