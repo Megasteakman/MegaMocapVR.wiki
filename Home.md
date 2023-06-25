@@ -46,7 +46,7 @@ This project was built using Unreal Engine 4.26.2, and has branches for 4.27 and
 
 * Live Link
 * Live Link XR
-* AR Kit
+* Apple ARKit Face Support
 * Control Rig
 * Full Body IK
 * Blueprint Utilities
