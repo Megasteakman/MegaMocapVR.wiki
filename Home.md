@@ -23,7 +23,7 @@ The skeletal meshes designed to work with the rig are:
 
 With UE5's IK Retargeting, it is easy to transfer motion data between skeletons even at runtime!  This opens up the system to any skeleton you can imagine, and if that's not enough, all of the system is exposed through blueprints so you can add your own custom skeleton set ups!
 
-This framework heavily relies on SteamVR, Live Link and Control Rig, so the Unreal Engine editor is required for operation.  Currently, the project works with Unreal Engine 5.0.3 and 4.27, although commits prior to 2021-09-19 should work on 4.26.
+This framework heavily relies on SteamVR in versions prior to 5.2, and OpenXR in 5.2 and later.  MMVR requires Live Link and Control Rig, so the Unreal Engine editor is required for operation.
 
 ### Brief Overview
 
@@ -52,8 +52,10 @@ This project was built using Unreal Engine 4.26.2, and has branches for 4.27 and
 * Blueprint Utilities
 * OSC
 * SteamVR (Only works in versions below 5.1.1)
+* OpenXR
+* OpenXRViveTracker
 
-Import the MegaMocapVR folder into your UE4 Project's 'Content' folder using Windows Explorer.  Dragging the folder into Unreal Engine will not work.  Also, this folder needs to be in the root of the 'Content' folder: moving it may break references and cause the program to fail.  In the root of the MegaMocapVR folder, you will see two important actors blueprints for making your scenes:
+Import the MegaMocapVR folder into your UE Project's 'Content' folder using Windows Explorer.  Dragging files from windows explorer into Unreal Engine's editor will not work.  Also, this folder needs to be in the root of the 'Content' folder: moving it may break references and cause the program to fail.  In the root of the MegaMocapVR folder, you will see two important actors blueprints for making your scenes:
 
 ![](https://i.imgur.com/oHc68LI.png)
 
@@ -74,7 +76,7 @@ Now you will need an actor.  Currently, the system is designed to work with Meta
 
 ![](https://i.imgur.com/SWB0526.png)
 
-Now, add the animation blueprint that is appropriate to the character you are making (CC3, Metahuman, UE5 or UE4 Mannequin).  You can find premade Anim BPs under the MEgaMocapVR/AnimBP’s folder.  Make sure the skeletal mesh in your blueprint is set to 'Use Animation Blueprint' under Animation Mode.
+Now, add the animation blueprint that is appropriate to the character you are making (CC3, Metahuman, UE5 or UE4 Mannequin, or a duplicated IK retargeted animation bp that has been assigned to your skeleton).  You can find premade Anim BPs under the MEgaMocapVR/AnimBP’s folder.  Make sure the skeletal mesh in your blueprint is set to 'Use Animation Blueprint' under Animation Mode.
 
 NOTE: If you are importing a UE4, UE5 or CC3 skeleton, it's best to import using an existing skeleton in the MegaMocapVR folder.  
 
@@ -92,11 +94,15 @@ Now, add the VRMocap_SpectatorCamera_BP to the level in a location that gives yo
 
 ![](https://i.imgur.com/tEvTdcU.png)
 
-On your first project set up, power up your Vive Trackers one at a time and connect to them using Live Link as an XR source.  This will allow you to note what Vive Tracker has what serial number, which we will be using on the VRMocap_PlayerPawn_BP.  Make a document of these and physically label your devices or the straps they are attached to.  
+On your first project set up, power up your Vive Trackers one at a time and connect to them using Live Link as an XR source.  This will allow you to note what Vive Tracker has what serial number, which we will be using on the VRMocap_PlayerPawn_BP.  Make a document of these and physically label your devices or the straps they are attached to.  Using OpenX in projects 5.2 or greater, these trackers will need to be assigned roles using SteamVR's manage trackers menu.  
 
 ![](https://i.imgur.com/8SZv4Yn.png)
 
 NOTE: Sometimes Live Link will not add a device if it is partially occluded or not valid at the time you add an XR source.  When adding sources, it is best to ‘Add’ when the person wearing the trackers is in the center of the playspace (or at the very least, not partially occluded by a desk).
+
+The best way to get tracking data and VR inputs in non VR play modes is to launch the engine with the command:
+-XRtrackingonly
+Learn more about how to do this here: https://www.youtube.com/watch?v=GKsPjufVPwg
 
 ![](https://i.imgur.com/BX3Y7FQ.png)
 
@@ -112,11 +118,11 @@ VRMocap uses control rig to attach goals to the VR tracked objects (vive tracker
 * Left Hand
 * Right Hand
 
-The Chest, Pelvis, Feet and Elbow trackers are optional, although the chest and pelvis are recommended.  If you do not have Feet Trackers, the system will default to Upper Body Only Mode, although you can get foot motion if you are using the MMVR_MovementActor_BP.  If you don't have a tracker for a body part, delete the Live Link Device name out of the Live Link Tracker Set Struct in the MMVR_PlayerPawn_BP.  This will set bools for NoPelvisTrackerm NoChestTracker, NoElbowTrackers and NoFeetTrackers depending on which fields you delete.
+The Chest, Pelvis, Feet and Elbow trackers are optional, although the chest and pelvis are recommended.  If you do not have Feet Trackers, the system will default to Upper Body Only Mode, although you can get foot motion if you are using the MMVR_MovementActor_BP or if your actor is using the Character Class.  If you don't have a tracker for a body part, delete the Live Link Device name out of the Live Link Tracker Set Struct in the MMVR_PlayerPawn_BP.  This will set bools for NoPelvisTrackerm NoChestTracker, NoElbowTrackers and NoFeetTrackers depending on which fields you delete.
 
 ![](https://i.imgur.com/lit44g2.png)
 
-Opening the MMVR_PlayerPawn_BP will allow you to set persistent default values for what tracker will control which body part.  As long as you attach the same tracker to the same part of the performer’s body, you will not need to set these values again, and can power on and connect all Vive Trackers at once using Live Link in the future.
+Opening the MMVR_PlayerPawn_BP will allow you to set persistent default values for what tracker will control which body part.  As long as you attach the same tracker to the same part of the performer’s body, you will not need to set these values again, and can power on and connect all Vive Trackers at once using Live Link in the future.  Also, you can add your XR devices in Live Link XR and save a Live Link preset, which can be added to Project Settings/Plugins - Live Link.  This will add your devices on engine start-up.
 
 If you are using an iPhone to capture facial performance, update the Default Value in LiveLink_iPhone variable.  Below you can see a Glide Gear POV 100 DSLR Helmet Cam Rig with a magic arm and phone mount.
 
@@ -146,7 +152,7 @@ There are two different ways to capture motion using MegaMocapVR.  When there is
 
 If a MMVR_SceneLocator_BP is active in the scene, the current mocap actor will update their root to match the transform of the locator.  This mode is root-motion, and is useful for keeping multiple actors spatially in sync.  Using this workflow, it would be easy to parent the actors to the locator and zero out their transforms if their position is ever lost, and animation can be done on the MMVR_SceneLocator_BP to move the entire scene to a new location.
 
-By default, th system will make the MMVR_SceneLocator_BP the centre of all user's VR playspaces (if in local multiplayer with several MMVR_PlayerPawn_Bps, each will teleport to the same spot during calibration). This should ensure that the actors will move in direct relation to each other, but both character blueprints will need to be placed close to the MMVR_SceneLocator_BP to allow for calibration.
+By default, the system will make the MMVR_SceneLocator_BP the centre of all user's VR playspaces (if in local multiplayer with several MMVR_PlayerPawn_Bps, each will teleport to the same spot during calibration). This should ensure that the actors will move in direct relation to each other, but both character blueprints will need to be placed close to the MMVR_SceneLocator_BP to allow for calibration.
 
 ### In Game Controls
 
@@ -159,13 +165,6 @@ Holding the ‘A’ Button on the Index Controller will pull up a Half Life Alyx
 Important functions for changing the mode are on the left hand, and camera switching is on the right hand.  If a camera mode is set to toggle between a socketed mode that follows a specific bone in the mocap actor and a static mode that warps to the bone location but then stays in that transform.
 
 Holding Down the B-Button and Pressing either trigger will disable tracker control for the current actor and move the player to another actor to control.
-
-Using the joystick on the right hand when in Actor Mode will add additional emotion to Metahuman and CC3 character’s blendshapes.
-
-UP:  Surprised
-LEFT:  Happy 
-RIGHT: Sad
-DOWN: Angry
 
 Feel free to add your own controls, and customize the system to your liking.  If you wish to contribute additional functionality to the project, I welcome all submissions!
 
