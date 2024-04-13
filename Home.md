@@ -53,7 +53,7 @@ This project was built using Unreal Engine 4.26.2, and has branches for 4.27 and
 * OSC
 * SteamVR (Only works in versions below 5.1.1)
 * OpenXR
-* OpenXRViveTracker
+* OpenXRViveTracker (Can cause crashes in 5.3.2 when running in play mode without -XRTrackingOnly flags)
 
 Import the MegaMocapVR folder into your UE Project's 'Content' folder using Windows Explorer.  Dragging files from windows explorer into Unreal Engine's editor will not work.  Also, this folder needs to be in the root of the 'Content' folder: moving it may break references and cause the program to fail.  In the root of the MegaMocapVR folder, you will see two important actors blueprints for making your scenes:
 
