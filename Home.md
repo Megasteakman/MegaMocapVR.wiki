@@ -43,7 +43,6 @@ The user will then calibrate their tracker positions to the character’s skelet
 
 This project was built using Unreal Engine 4.26.2, and has branches for 4.27 and 5.03.  The title of each commit will tell you what version is fully compatible with that submission.  To use the program, you will need to install the following plugin-ins:
 
-
 * Live Link
 * Live Link XR
 * Apple ARKit Face Support
